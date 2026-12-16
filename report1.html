@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>企画展レポート — Lumière</title>
+  <title>モネの企画展感想 — Lumière</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IM+Fell+English:ital@0;1&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IM+Fell+English:ital@0;1&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
       --sage:       #66ccaa;
@@ -15,7 +15,6 @@
       --sage-mist:  #d4f0e6;
       --sage-bg:    #e8f7f1;
       --warm-white: #fefcf8;
-      --parchment:  #f5ede0;
       --ink:        #1e2e28;
       --text:       #2a3a32;
       --text-soft:  #4a6055;
@@ -66,10 +65,7 @@
       opacity: 0.7;
     }
 
-    .nav-links {
-      display: flex;
-      list-style: none;
-    }
+    .nav-links { display: flex; list-style: none; }
 
     .nav-links a {
       display: flex;
@@ -97,13 +93,15 @@
     }
 
     .nav-links a:hover { color: var(--sage-deep); }
-    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--sage-deep); }
 
-    /* ── 記事ヘッダー ── */
-    .article-header {
+    /* ── ページヘッダー ── */
+    .page-header {
       padding: 8rem 2rem 3.5rem;
-      max-width: 720px;
-      margin: 0 auto;
+      text-align: center;
+      border-bottom: 1px solid rgba(102,204,170,0.2);
     }
 
     .breadcrumb {
@@ -111,21 +109,15 @@
       font-size: 0.72rem;
       letter-spacing: 0.2em;
       color: var(--text-soft);
-      opacity: 0.65;
-      margin-bottom: 1.8rem;
+      opacity: 0.7;
+      margin-bottom: 1.4rem;
     }
 
-    .breadcrumb a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .breadcrumb a:hover { color: var(--sage-dark); opacity: 1; }
+    .breadcrumb a { color: inherit; text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--sage-dark); }
     .breadcrumb span { margin: 0 0.5rem; }
 
-    /* 企画展タイトル — 大きく目立つ */
-    .exhibition-label {
+    .page-header-label {
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.7rem;
       letter-spacing: 0.4em;
@@ -134,62 +126,95 @@
       margin-bottom: 0.8rem;
     }
 
-    .exhibition-title {
+    .page-header h1 {
       font-family: 'IM Fell English', serif;
       font-style: italic;
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      line-height: 1.15;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
       color: var(--ink);
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.6rem;
     }
 
-    /* メタ情報バッジ */
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
+    .page-header p {
+      font-size: 0.88rem;
+      color: var(--text-soft);
     }
 
-    .meta-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.06em;
-      color: var(--sage-deep);
-      background: var(--sage-mist);
-      border: 1px solid rgba(102,204,170,0.3);
-      padding: 0.35rem 0.85rem;
-    }
-
-    .divider {
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(to right, rgba(102,204,170,0.4), transparent);
-      margin-bottom: 2.5rem;
-    }
-
-    /* ── 記事本文 ── */
-    .article-body {
+    /* ── 一覧 ── */
+    .main {
       max-width: 720px;
       margin: 0 auto;
-      padding: 0 2rem 6rem;
+      padding: 3.5rem 2rem 6rem;
     }
 
-    .article-body p {
-      font-size: 0.96rem;
-      line-height: 2.3;
+    .exhibition-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ── 企画展ボックス ── */
+    .exhibition-box {
+      background: white;
+      border: 1px solid rgba(102,204,170,0.22);
+      border-left: 4px solid var(--sage);
+      padding: 1.8rem 2rem 1.9rem;
+      transition: box-shadow 0.3s, border-left-color 0.3s;
+    }
+
+    .exhibition-box:hover {
+      box-shadow: 0 6px 22px rgba(102,204,170,0.15);
+      border-left-color: var(--sage-dark);
+    }
+
+    /* タイトルだけ大きく目立たせる */
+    .exhibition-title {
+      font-family: 'IM Fell English', 'Noto Serif JP', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.9rem;
+    }
+
+    /* 日数・場所はひかえめに */
+    .exhibition-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.4rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(102,204,170,0.2);
+    }
+
+    .exhibition-meta span {
+      font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+    }
+
+    .exhibition-meta .label {
+      color: var(--sage-dark);
+      margin-right: 0.4rem;
+      letter-spacing: 0.15em;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    /* 感想 */
+    .exhibition-impression {
+      font-size: 0.92rem;
+      line-height: 2.1;
       color: var(--text);
-      margin-bottom: 1.5rem;
     }
 
-    /* ── 戻るリンク ── */
+    /* ── 戻る ── */
     .back-link {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      margin-top: 3rem;
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.8rem;
       letter-spacing: 0.15em;
@@ -199,13 +224,9 @@
       border: 1px solid rgba(102,204,170,0.4);
       padding: 0.55rem 1.2rem;
       transition: background 0.25s, border-color 0.25s;
-      margin-bottom: 4rem;
     }
 
-    .back-link:hover {
-      background: var(--sage-mist);
-      border-color: var(--sage);
-    }
+    .back-link:hover { background: var(--sage-mist); border-color: var(--sage); }
 
     /* ── フッター ── */
     footer {
@@ -230,11 +251,7 @@
       opacity: 0.8;
     }
 
-    .footer-nav {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
+    .footer-nav { display: flex; gap: 2rem; list-style: none; }
 
     .footer-nav a {
       font-size: 0.72rem;
@@ -250,8 +267,8 @@
 
     @media (max-width: 600px) {
       nav { padding: 0 1.2rem; }
-      .article-header { padding: 7rem 1.2rem 2.5rem; }
-      .article-body { padding: 0 1.2rem 4rem; }
+      .main { padding: 2.5rem 1.2rem 4rem; }
+      .exhibition-box { padding: 1.4rem 1.3rem 1.5rem; }
       .footer-inner { flex-direction: column; gap: 1.2rem; text-align: center; }
       .footer-nav { justify-content: center; flex-wrap: wrap; }
     }
@@ -263,40 +280,39 @@
     <a href="index.html" class="nav-logo">Lumière <span>Monet Fan Site</span></a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
       <li><a href="blog.html">Journal</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
   </nav>
 
-  <article>
-    <header class="article-header">
-      <p class="breadcrumb">
-        <a href="gallery.html">Gallery</a>
-        <span>›</span>
-        Exhibition Reports
-      </p>
+  <header class="page-header">
+    <p class="breadcrumb"><a href="gallery.html">Gallery</a><span>›</span>Exhibition Reports</p>
+    <p class="page-header-label">Exhibition Reports</p>
+    <h1>モネの企画展感想</h1>
+    <p>行ってきた企画展の記録</p>
+  </header>
 
-      <p class="exhibition-label">Exhibition Report</p>
-      <h1 class="exhibition-title">モネ 睡蓮のひかり</h1>
+  <main class="main">
+    <div class="exhibition-list">
 
-      <div class="meta-row">
-        <span class="meta-badge">📅 2025.03.15 – 2025.06.22（100日間）</span>
-        <span class="meta-badge">📍 国立西洋美術館 / 上野</span>
-      </div>
+      <!-- 企画展を追加するときは、この<article>ブロックをコピーして、新しいものを一番上に置いてください -->
 
-      <div class="divider"></div>
-    </header>
+      <article class="exhibition-box">
+        <h2 class="exhibition-title">モネ没後100年　クロード・モネ —風景への問いかけ</h2>
+        <div class="exhibition-meta">
+          <span><span class="label">Days</span>開催日数：2026年2月7日 - 2026年5月24日</span>
+          <span><span class="label">Place</span>場所：アーティゾン美術館 / 東京</span>
+        </div>
+        <p class="exhibition-impression">
+          すごく良かった。
+        </p>
+      </article>
 
-    <div class="article-body">
-
-      <p>
-        ここに感想を書いてください。
-      </p>
-
-      <a class="back-link" href="gallery.html">← Gallery に戻る</a>
     </div>
-  </article>
+
+    <a class="back-link" href="gallery.html">← Gallery に戻る</a>
+  </main>
 
   <footer>
     <div class="footer-inner">
